@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine Mamma 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 2;
+    position: relative;
+}
+
+h1 {
+    color: #e91e63;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #e91e63;
+    color: white;
+}
+
+#noBtn {
+    background: #ccc;
+}
+
+.message {
+    font-size: 22px;
+    color: #e91e63;
+    margin-top: 20px;
+    display: none;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Optional Music -->
+<audio autoplay loop>
+  <source src="bluelove.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Will you be my Valentine mamma? 💖</h1>
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">No 🙈</button>
+    <div class="message" id="loveMessage">
+        YAYYY 😍 I love you so much mamma 💕
+    </div>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let message = document.getElementById("loveMessage");
+
+let size = 18;
+
+noBtn.addEventListener("click", function() {
+    size += 12;
+    yesBtn.style.fontSize = size + "px";
+    yesBtn.style.padding = (size/2) + "px " + size + "px";
+
+    if(size > 120){
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "50%";
+        yesBtn.style.left = "50%";
+        yesBtn.style.transform = "translate(-50%, -50%)";
+        yesBtn.style.zIndex = "999";
+    }
+});
+
+yesBtn.addEventListener("click", function() {
+    message.style.display = "block";
+    noBtn.style.display = "none";
+    yesBtn.style.display = "none";
+    burstHearts();
+});
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 400);
+
+function burstHearts() {
+    for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+</script>
+
+</body>
+</html>
